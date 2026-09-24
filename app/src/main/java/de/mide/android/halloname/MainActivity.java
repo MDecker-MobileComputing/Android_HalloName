@@ -24,7 +24,7 @@ public class MainActivity extends AppCompatActivity {
     public static final String TAG4LOGGING = "HalloName";
 
     /** UI-Element, in das der Nutzer einen (Vor-)Namen eingeben soll. */
-    protected EditText _nameEditText = null;
+    private EditText _nameEditText = null;
 
 
     /**
@@ -32,23 +32,23 @@ public class MainActivity extends AppCompatActivity {
      * Member-Variable und setzt Event-Handler-Methode für den Button.
      */
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    protected void onCreate( Bundle savedInstanceState ) {
 
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        super.onCreate( savedInstanceState );
+        setContentView( R.layout.activity_main );
 
-        _nameEditText = findViewById(R.id.nameEditText);
+        _nameEditText = findViewById( R.id.nameEditText );
 
-        Button button = findViewById(R.id.button);
-        button.setOnClickListener(new View.OnClickListener() {
+        Button button = findViewById( R.id.button );
+        button.setOnClickListener( new View.OnClickListener() {
 
             @Override
-            public void onClick(View v) {
+            public void onClick( View v ) {
                 eventHandlerFuerButton();
             }
         });
 
-        Log.v(TAG4LOGGING, "Methode onCreate() wurde erfolgreich beendet.");
+        Log.v( TAG4LOGGING, "Methode onCreate() wurde erfolgreich beendet." );
     }
 
 
@@ -58,7 +58,7 @@ public class MainActivity extends AppCompatActivity {
      */
     protected void eventHandlerFuerButton() {
 
-        if (_nameEditText == null) {
+        if ( _nameEditText == null ) {
 
             // mit "wtf" wird je nach Android-Version die App beendet
             Log.wtf(TAG4LOGGING, "EditText-Element nicht gefüllt.");
@@ -75,21 +75,21 @@ public class MainActivity extends AppCompatActivity {
                     Toast.makeText(
                             this,
                             R.string.toast_text_name_eingeben,
-                            Toast.LENGTH_LONG);
+                            Toast.LENGTH_LONG );
             toast.show();
             return;
         }
 
-        AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(this);
+        AlertDialog.Builder dialogBuilder = new AlertDialog.Builder( this );
 
-        dialogBuilder.setTitle("Begrüßung");
-        dialogBuilder.setMessage("Hallo " + name + "!");
-        dialogBuilder.setPositiveButton("Weiter", null);
+        dialogBuilder.setTitle( "Begrüßung" );
+        dialogBuilder.setMessage( "Hallo " + name + "!" );
+        dialogBuilder.setPositiveButton( "Weiter", null );
 
         AlertDialog dialog = dialogBuilder.create();
         dialog.show();
 
-        keyboardEinklappen(_nameEditText);
+        keyboardEinklappen( _nameEditText );
     }
 
 
@@ -100,12 +100,12 @@ public class MainActivity extends AppCompatActivity {
      *
      * @param view  UI-Element, von dem Keyboard eingeblendet wurde.
      */
-    private void keyboardEinklappen(View view) {
+    private void keyboardEinklappen( View view ) {
 
         InputMethodManager imm = (InputMethodManager)
-                getSystemService(Activity.INPUT_METHOD_SERVICE);
+                getSystemService( Activity.INPUT_METHOD_SERVICE );
 
-        imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
+        imm.hideSoftInputFromWindow( view.getWindowToken(), 0 );
     }
 
 }
